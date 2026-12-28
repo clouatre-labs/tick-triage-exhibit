@@ -2,6 +2,7 @@
 
 # Tick Photo Triage Exhibit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733399.svg)](https://doi.org/10.5281/zenodo.25733399)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 </div>
@@ -82,4 +83,4 @@ The last command recomputes the final test results from the saved answers and ne
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164).
+See [CITATION.cff](CITATION.cff). The dataset is [10.5281/zenodo.25733399](https://doi.org/10.5281/zenodo.25733399). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164).
