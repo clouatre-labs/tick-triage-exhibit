@@ -1,0 +1,139 @@
+{
+  "dev_score": {
+    "gate_pass": true,
+    "score": 90.9,
+    "points_ignoring_gate": 90.9,
+    "missed": "0/75",
+    "cleared": "64/75",
+    "auc": 0.994,
+    "stable": 1.0,
+    "tokens": 5082,
+    "errors": 0,
+    "missed_ids": []
+  },
+  "cross_validation": {
+    "method": "5-fold, 100 repeats; cutoff refitted on 4 folds as highest blacklegged log-odds + 0.3 sd, tested on the fifth. Nested run (20 repeats) also re-chose the rule among 92 one- to three-feature averages of question set B in each fold.",
+    "final_method": {
+      "miss_rate": 0.0,
+      "runs_within_2pct": 1.0,
+      "cleared": 0.87,
+      "auc": 0.994
+    },
+    "baseline_same_procedure": {
+      "miss_rate": 0.0045,
+      "runs_within_2pct": 0.83,
+      "cleared": 0.636,
+      "auc": 0.97
+    },
+    "nested_rule_choice": {
+      "miss_rate": 0.0,
+      "cleared": 0.85,
+      "auc": 0.994,
+      "picked": "every pick contained pale + not dark_front"
+    },
+    "expected_score_from_nested": 90.7,
+    "normal_tail_miss_estimate_at_cutoff": 0.011,
+    "limit": "dark_front was written after viewing dev failures, so no fold is fully independent of it"
+  },
+  "variants_tried": {
+    "question_sets_in_one_call": 3,
+    "same_questions_asked_alone": 10,
+    "rules_scored_by_hand": "about 65 rule-and-question-set combinations, plus 92 enumerated in the nested check",
+    "fitted_models": "about 13 logistic regressions",
+    "model_calls_estimate": "about 3900 uncached, near the 4000 limit; the ten questions asked alone used most of them"
+  },
+  "final_questions": {
+    "pale": {
+      "type": "noul",
+      "instructions": "Does the tick in image 1 have a cream, white or silver mottled pattern on its scutum or back?",
+      "criteria": {
+        "true": "a pale mottled pattern that belongs to the tick itself",
+        "false": "plain dark scutum, or only glare, reflection or engorged grey body"
+      }
+    },
+    "plain": {
+      "type": "noul",
+      "instructions": "Is the shield just behind the head of the tick in image 1 one plain dark colour, with no pale markings?",
+      "criteria": {
+        "true": "uniform dark brown or black shield",
+        "false": "shield has pale streaks, spots or marbling, or cannot be seen"
+      }
+    },
+    "dark_front": {
+      "type": "noul",
+      "instructions": "In image 1, is the front part of the tick's back darker than the rear part?",
+      "criteria": {
+        "true": "dark front shield with a lighter orange, red, tan or grey rear",
+        "false": "front is paler than the rear, or the whole back is alike"
+      }
+    }
+  },
+  "final_rule": "score = mean over crop and mirrored crop of (logit(pale) - logit(dark_front))/2; p_clear = sigmoid(score); clear at p >= 0.574 (log-odds 0.3). plain is asked but not used: it was in the tested call and removing it was not tested.",
+  "what_helped": [
+    "dark_front (is the front of the back darker than the rear?) with pale: AUC 0.970 to 0.997 in set B and 0.962 to 0.994 in set C, although dark_front alone is only 0.94",
+    "averaging the crop and its mirror image: decisions unchanged by mirroring 0.93 to 1.00",
+    "equal weights: logistic regression gave similar weights (1.35 and 1.81) and no better cross-validated result",
+    "cutoff margin: 0 missed at any cutoff from 0.0 to 0.5 log-odds; 0.3 costs 7 cleared photos against 0.0"
+  ],
+  "what_did_not": [
+    "veto on an unclear view: AUC fell to 0.87",
+    "veto when the species answer is blacklegged: fewer cleared",
+    "minimum of features: worse than the average",
+    "species choice, mouthpart length, engorged, view side, leg colour: weak or added noise",
+    "festoons: 0.87 AUC alone, no gain in the average",
+    "where-are-the-pale-marks choice: good alone (0.979), no gain over pale + dark_front",
+    "adding plain to the average: slightly lower AUC",
+    "logistic regression on 2 to 5 features: no gain over equal weights"
+  ],
+  "joint_vs_alone": "Asking ten questions together changed answers. Mean absolute shift: engorged 0.11, species blacklegged 0.11, plain 0.10, clear 0.07, pale 0.06. Joint was as good or better for the useful ones (plain AUC 0.970 joint, 0.957 alone; pale 0.972 and 0.970). Between the 7- and 3-question calls the shift was only about 0.03. Use the questions exactly as grouped.",
+  "suspected_wrong_labels": [
+    {
+      "id": "079",
+      "label": "other",
+      "note": "near-silhouette on blue; no visible feature supports either label"
+    }
+  ],
+  "doubtful_but_plausible": [
+    "125 (blacklegged; pale lines look like glare)",
+    "137 (blacklegged; swollen, pale patterned body)"
+  ],
+  "sources": [
+    {
+      "url": "https://www.webvet.com/deer-tick-vs-dog-tick/",
+      "used_for": "dark shield with orange-brown abdomen against pale patterned shield with brown body"
+    },
+    {
+      "url": "https://extension.psu.edu/know-your-vector-common-ticks-of-pennsylvania",
+      "used_for": "pattern limited to the scutum, harder to see in females"
+    },
+    {
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/wildlife/mammals/white-taileddeer/documents/tickhandbook.pdf",
+      "used_for": "markings stay visible on fed ticks"
+    },
+    {
+      "url": "https://dph.illinois.gov/topics-services/environmental-health-protection/structural-pest-control/common-ticks/identification.html",
+      "used_for": "festoons and mouthparts key"
+    },
+    {
+      "url": "https://arxiv.org/abs/2509.09732",
+      "used_for": "tree-based decomposition did worse than direct prompting, so a flat average was preferred (search extract only)"
+    },
+    {
+      "url": "https://arxiv.org/html/2410.13651v1",
+      "used_for": "majority vote over yes/no attribute questions (search extract only)"
+    },
+    {
+      "url": "https://arxivsignals.io/papers/2612.15884",
+      "used_for": "logistic regression on log-odds of narrow questions (search extract only)"
+    }
+  ],
+  "risks": [
+    "Zoom is unchanged: tiny or off-centre ticks still get few pixels",
+    "Blacklegged males and side or belly views have no lighter rear, so only the pale question protects them",
+    "Blue or ultraviolet light and glare on dark shields can look like a pale pattern (070, 126)",
+    "Only blacklegged and American dog ticks were tested",
+    "0 of 75 missed still allows a true miss rate of about 4% (95% upper bound)",
+    "Uses 5,082 tokens, 82 over the full-marks limit (0.05 points)",
+    "Only the first photo of each case is used"
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Project overview
 
-<!-- One paragraph: research question, scope, and dataset overview. -->
+Can clef-2, an untrained decision model, clear tick photos that do not show a blacklegged tick and send the rest to a person? `tuning/` holds the finished tuning record. The final test will be pre-registered under `experiments/` before any test photo is judged.
 
 ## Stack & Commands
 
