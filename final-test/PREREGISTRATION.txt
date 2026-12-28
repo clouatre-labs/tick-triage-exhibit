@@ -1,0 +1,2 @@
+https://doi.org/10.5281/zenodo.25733164
+Published 2026-12-28T23:29:31.241929+00:00, before the first test photo was judged. Repository commit 1b0022accc329ab56e43b5c9dbf67663e3ca855d.
