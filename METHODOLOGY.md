@@ -31,7 +31,7 @@ The wording method was chosen because the top methods were close and it was the 
 
 ## Final test
 
-The protocol will be committed under `experiments/` and published on Zenodo before any test photo is judged.
+See [final-test/PROTOCOL.md](final-test/PROTOCOL.md). It is published on Zenodo before any test photo is judged.
 
 ## Threats to validity
 

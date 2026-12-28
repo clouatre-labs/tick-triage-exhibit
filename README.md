@@ -13,7 +13,7 @@ Can an untrained, low-cost decision model clear tick photos that do not show a b
 
 ## Status
 
-Tuning is complete and the method is frozen. The final test is planned in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
+Tuning is complete and the method is frozen. The final test is planned in [final-test/PROTOCOL.md](final-test/PROTOCOL.md) and tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
 
 ## Method
 
@@ -48,7 +48,8 @@ The top methods are too close to separate, so the simplest and cheapest of them 
 ## Repository layout
 
 - `tuning/`: photo list, scoring script and one directory per method
-- `experiments/`: the final test, once pre-registered; `example-fixture/` keeps the schema check running
+- `final-test/`: protocol, photo list and scripts for the final test
+- `experiments/`: template fixture only; it keeps the schema check running
 - [METHODOLOGY.md](METHODOLOGY.md): design, rubric and data sources
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md): file formats
 
