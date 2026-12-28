@@ -9,7 +9,7 @@ What share of tick photos can clef-2 clear as "not a blacklegged tick" while mis
 - Photos come from iNaturalist research-grade records published through [GBIF](https://www.gbif.org/), limited to CC0, CC BY and CC BY-SA.
 - **Practice set:** 150 US photos, 75 per species, one per photographer and species.
 - **Hidden set:** 135 US photos (67 blacklegged, 68 dog ticks). It started at 150; 15 were removed before tuning because their photographers also appear in the practice set.
-- **Sealed:** Canadian photos, kept for the final test.
+- **Sealed:** Canadian photos, kept for the final test and first used there.
 - An earlier pilot used 160 Canadian records collected through the iNaturalist API, before we saw that its robots.txt disallows automated access. We stopped using it. Those record numbers are in `tuning/early-pilot-observations.txt`, so the final test can exclude their photographers.
 
 ## Scoring rubric
@@ -31,7 +31,7 @@ The wording method was chosen because the top methods were close and it was the 
 
 ## Final test
 
-See [final-test/PROTOCOL.md](final-test/PROTOCOL.md). It is published on Zenodo before any test photo is judged.
+See [final-test/PROTOCOL.md](final-test/PROTOCOL.md). It was [published on Zenodo](https://doi.org/10.5281/zenodo.25733164) before any test photo was judged. See [final-test/RESULTS.md](final-test/RESULTS.md) for the outcome.
 
 ## Threats to validity
 
