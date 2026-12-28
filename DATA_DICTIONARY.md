@@ -8,6 +8,11 @@ This document defines the schema and field meanings for experiment data files in
 - `tuning/methods/<method>/predict.<set>.json`: one entry per case. `p_clear` is the score from 0 to 1 that the tick is not blacklegged; `label` is `blacklegged` or `other`; `tokens` and `calls` are the cost. A case is cleared when `p_clear` reaches the `CUTOFF` in that method's `predict.py`.
 - `tuning/methods/<method>/report.json`: the tuning agent's own report. The start method has none.
 
+## Final test files
+
+- `final-test/photos.csv`: one row per test photo, with species, country, year, source record, photo link, credit and licence.
+- `final-test/check.jsonl` and `raw.jsonl`: one line per photo. `tuned` and `untuned` hold `p_clear` and `tokens`; `opus` holds `answer`, tokens and `usd`. A failed call holds `error` instead.
+
 ## Layout
 
 Each experiment directory `experiments/<slug>/` contains:
