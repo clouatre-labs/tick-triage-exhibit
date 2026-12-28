@@ -2,18 +2,19 @@
 
 # Tick Photo Triage Exhibit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733399.svg)](https://doi.org/10.5281/zenodo.25733399)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 </div>
 
-Can an untrained, low-cost decision model clear tick photos that do not show a blacklegged tick, and send the rest to a person? **Outcome so far: on 135 hidden photos, the tuned method cleared 61 of 68 American dog ticks and wrongly cleared 1 of 67 blacklegged ticks. The final test has not been run.**
+Can an untrained, low-cost decision model clear tick photos that do not show a blacklegged tick, and send the rest to a person? **Outcome: in a pre-registered test on 400 photos, clef-2 cleared 159 of 200 American dog ticks and wrongly cleared 1 of 200 blacklegged ticks, for about $0.001 per photo. Claude Opus 5.6 cleared 190 and wrongly cleared none, for about $0.008.**
 
 > [!WARNING]
 > This is a research exhibit, not a diagnostic tool. "Cleared" means "not a blacklegged tick", never "safe": other ticks can carry other diseases. To have a tick identified in Canada, use [eTick.ca](https://www.etick.ca/).
 
 ## Status
 
-Tuning is complete and the method is frozen. The final test is planned in [final-test/PROTOCOL.md](final-test/PROTOCOL.md) and tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
+The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
 
 ## Method
 
@@ -22,6 +23,16 @@ Tuning is complete and the method is frozen. The final test is planned in [final
 </p>
 
 *The frozen method, two model calls per photo. Source: `docs/diagrams/pipeline.mmd`; code: `tuning/methods/wording/predict.py`.*
+
+## Final test results
+
+| Method | Blacklegged wrongly cleared | Dog ticks cleared | Cost per photo |
+|---|---|---|---|
+| **Tuned clef-2** | 1/200 (up to 2.8%) | 159/200 (73.2% to 84.9%) | $0.0010 |
+| Untuned clef-2 | 2/200 (up to 3.6%) | 133/200 (59.5% to 73.0%) | $0.0009 |
+| Claude Opus 5.6 | 0/200 (up to 1.8%) | 190/200 (91.0% to 97.6%) | $0.0079 |
+
+*Exact 95% intervals. The Opus cost includes the clef-2 zoom step. The wording was tuned for clef-2, not for Opus. Source: `final-test/raw.jsonl`.*
 
 ## Tuning results
 
@@ -41,14 +52,14 @@ The top methods are too close to separate, so the simplest and cheapest of them 
 
 ## Limits
 
-- One miss in 67 allows a true miss rate of up to 8.0% (exact 95% interval).
+- One miss in 200 allows a true miss rate of up to 2.8% (exact 95% interval).
 - Reference answers are iNaturalist community identifications. They can be wrong, and some are AI-assisted.
-- Only two species are covered, and the tuning photos are all from the United States.
+- Only two species are covered, in equal numbers, unlike a real queue. The tuning photos are all from the United States.
 
 ## Repository layout
 
 - `tuning/`: photo list, scoring script and one directory per method
-- `final-test/`: protocol, photo list and scripts for the final test
+- `final-test/`: protocol, photo list, scripts, raw answers and results of the final test
 - `experiments/`: template fixture only; it keeps the schema check running
 - [METHODOLOGY.md](METHODOLOGY.md): design, rubric and data sources
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md): file formats
@@ -60,13 +71,16 @@ Install [uv](https://docs.astral.sh/uv/) and `hwo`, set `CLOUDFLARE_ACCOUNT_ID` 
 ```bash
 uv run --with pillow python tuning/fetch.py
 PYTHONPATH=tuning uv run --with pillow --with numpy python tuning/score.py tuning/methods/wording/predict.py tuning/sets/hidden
+uv run python final-test/analyse.py
 ```
+
+The last command recomputes the final test results from the saved answers and needs no account.
 
 ## Licences
 
 - Code and documentation: [Apache-2.0](LICENSE).
-- Photos are not stored here, except the four CC0 examples in `tuning/methods/reference/reference_sheet.jpg`. `tuning/photos.csv` lists the source, credit and licence (CC0 or CC BY) of each photo.
+- Photos are not stored here, except the four CC0 examples in `tuning/methods/reference/reference_sheet.jpg`. `tuning/photos.csv` and `final-test/photos.csv` list the source, credit and licence (CC0, CC BY or CC BY-SA) of each photo.
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). A DOI will be added with the pre-registration.
+See [CITATION.cff](CITATION.cff). The dataset is [10.5281/zenodo.25733399](https://doi.org/10.5281/zenodo.25733399). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164).

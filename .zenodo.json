@@ -1,11 +1,11 @@
 {
   "title": "Tick Photo Triage Exhibit",
-  "description": "Can an untrained, low-cost decision model safely clear part of a queue of tick photos, and send the rest to a person? The dataset holds the tuning record of a two-call method for clef-2 on openly licensed photos of blacklegged ticks (Ixodes scapularis) and American dog ticks (Dermacentor variabilis). A pre-registered final test follows.",
+  "description": "Can an untrained, low-cost decision model clear part of a queue of tick photos, and send the rest to a person? In a pre-registered test on 400 openly licensed photos, the decision model clef-2 cleared 159 of 200 American dog ticks (Dermacentor variabilis) and wrongly cleared 1 of 200 blacklegged ticks (Ixodes scapularis). Claude Opus 5.6 cleared 190 and wrongly cleared none, at about 7.6 times the cost. The dataset holds the tuning record, protocol, photo list, raw answers and analysis.",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "Apache-2.0",
   "language": "eng",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publication_date": "2026-12-28",
   "creators": [
     {
