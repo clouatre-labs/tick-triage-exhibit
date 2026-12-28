@@ -13,3 +13,6 @@ __pycache__/
 
 .worktrees/
 .handoff/
+
+tuning/sets/
+tuning/cache/

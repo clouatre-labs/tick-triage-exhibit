@@ -1,21 +1,20 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it using the metadata below."
 type: dataset
-title: "{{TITLE}}"
+title: "Tick Photo Triage Exhibit"
 authors:
-  - family-names: "{{AUTHOR_FAMILY_NAMES}}"
-    given-names: "{{AUTHOR_GIVEN_NAMES}}"
-    orcid: "https://orcid.org/{{ORCID}}"
-    affiliation: "{{AFFILIATION}}"
-repository-code: https://github.com/clouatre-labs/{{REPO_NAME}}
+  - family-names: "Clouatre"
+    given-names: "Hugues"
+    orcid: "https://orcid.org/0009-0002-4291-1999"
+repository-code: https://github.com/clouatre-labs/tick-triage-exhibit
 license: Apache-2.0
-date-released: "{{RELEASE_DATE}}"
-version: "{{VERSION}}"
+date-released: "2026-12-28"
+version: "0.1.0"
 abstract: >
-  TODO: One-paragraph abstract describing the dataset and the experiments
-  it contains. Replace this placeholder before first release.
+  Can an untrained, low-cost decision model safely clear part of a queue of tick photos, and send the rest to a person? The dataset holds the tuning record of a two-call method for clef-2 on openly licensed photos of blacklegged ticks (Ixodes scapularis) and American dog ticks (Dermacentor variabilis). A pre-registered final test follows.
 keywords:
-  - llm-agents
+  - decision-model
+  - image-classification
   - pre-registered-experiment
   - reproducibility
   - llm-evaluation

@@ -1,0 +1,194 @@
+{
+  "dev_score": {
+    "score": 90.1,
+    "gate_pass": true,
+    "missed": "0/75",
+    "cleared": "65/75",
+    "auc": 0.995,
+    "stable": 0.973,
+    "tokens": 7101,
+    "errors": 0,
+    "note": "plain score.py output; includes the 4 reference photos (2 of 75 dog ticks, 2 of 75 blacklegged), all scored correctly"
+  },
+  "dev_without_references": {
+    "score": 89.9,
+    "n": "73 blacklegged + 73 dog ticks",
+    "missed": 0,
+    "missed_mirrored": 0,
+    "cleared": "63/73",
+    "auc": 0.994,
+    "stable": 0.973,
+    "tokens": 7139,
+    "baseline_same_146": {
+      "score": 80.2,
+      "missed": 1,
+      "cleared": "51/73",
+      "auc": 0.969,
+      "stable": 0.952
+    },
+    "excluding_whole_16_photo_pool_134": {
+      "score": 89.1,
+      "missed": 0,
+      "cleared": "57/67",
+      "auc": 0.993,
+      "baseline": {
+        "score": 78.4,
+        "missed": 1,
+        "cleared": "45/67",
+        "auc": 0.965
+      }
+    }
+  },
+  "cross_validation": {
+    "what": "Only the cutoff is cross-validated: highest blacklegged value in the training folds (both orientations) plus a margin, folds grouped by photographer, 100 repeats, 146 photos. Wording and references were chosen on dev, so these figures are still optimistic.",
+    "five_fold_margin_0.05": {
+      "mean_cutoff": 0.821,
+      "missed_per_73": 0.04,
+      "cleared_of_73": 65.1,
+      "runs_with_at_most_1_miss": 0.99,
+      "approx_points": 91.6
+    },
+    "split_half_margin_0.05": {
+      "mean_cutoff": 0.809,
+      "missed_per_73": 0.4,
+      "cleared_of_73": 65.5,
+      "runs_with_at_most_1_miss": 0.93
+    },
+    "baseline_five_fold_margin_0.03": {
+      "missed_per_73": 0.4,
+      "cleared_of_73": 46.0,
+      "runs_with_at_most_1_miss": 0.81
+    },
+    "tail_estimate": "half-normal fit to the upper half of blacklegged log-odds: about 10% chance of 2 or more misses in 75 at cutoff 0.84, 22% at 0.80, 6% at 0.86"
+  },
+  "variants_tried": {
+    "image_setups": 20,
+    "detail": "1 words only, 17 reference setups with a single crop (counts, order, sheet, photo choice, question wording), 1 mirrored pair with an extra shield-in-view question, 1 mirrored pair without it (final). Most were read under several questions or averages, so roughly 60 scored readouts, plus about 45 cached two-setup averages.",
+    "uncached_calls_approx": 3300,
+    "screening": "first 18 setups on 134 unmirrored photos with all 16 candidate reference photos left out"
+  },
+  "final_setup": {
+    "calls": 3,
+    "cutoff": 0.84,
+    "steps": [
+      "baseline 9-tile zoom, unchanged",
+      "one sheet (top row 2 American dog ticks, bottom row 2 blacklegged, each 1 female and 1 male) plus the new crop: group choice in both option orders, plus same-species yes/no",
+      "same three questions with the crop and its mirror image together"
+    ],
+    "p_clear": "plain mean of the six answers",
+    "cutoff_margin": "highest blacklegged value on dev, either orientation, is 0.772"
+  },
+  "reference_credits": [
+    {
+      "id": "087",
+      "species": "American dog tick, female",
+      "credit": "Henggang Cui",
+      "license": "CC0 1.0",
+      "source": "https://www.inaturalist.org/observations/379217061"
+    },
+    {
+      "id": "111",
+      "species": "American dog tick, male",
+      "credit": "hawkpalm",
+      "license": "CC0 1.0",
+      "source": "https://www.inaturalist.org/observations/277854827"
+    },
+    {
+      "id": "127",
+      "species": "blacklegged, female",
+      "credit": "Marj H.",
+      "license": "CC0 1.0",
+      "source": "https://www.inaturalist.org/observations/242417447"
+    },
+    {
+      "id": "028",
+      "species": "blacklegged, male",
+      "credit": "swords",
+      "license": "CC0 1.0",
+      "source": "https://www.inaturalist.org/observations/348007303"
+    }
+  ],
+  "order_effects": {
+    "metric": "AUC of the group choice, 134 photos, single crop",
+    "new_crop_last_vs_first": {
+      "2+2": [
+        0.980,
+        0.976
+      ],
+      "4+4": [
+        0.975,
+        0.982
+      ]
+    },
+    "dog_first_vs_blacklegged_first": {
+      "2+2": [
+        0.980,
+        0.961
+      ],
+      "4+4": [
+        0.975,
+        0.970
+      ]
+    },
+    "separate_vs_sheet": {
+      "2+2": [
+        0.980,
+        0.981
+      ],
+      "4+4": [
+        0.975,
+        0.984
+      ]
+    },
+    "option_order": "listing blacklegged first raised the highest blacklegged values (4+4 sheet: top value 0.74 to 0.91), so both orders are averaged",
+    "reading": "differences of about 0.01 are within noise at this size; only the blacklegged-first drop was seen at both sizes"
+  },
+  "what_helped": [
+    "asking which labelled group the tick matches: AUC 0.980 with 2+2 photos against 0.955 for the same choice in words and 0.965 for the baseline",
+    "ordinary clear phone photos as references: 2+2 sheet AUC 0.993, 62/67 cleared at one miss against 47/67 for the baseline",
+    "one combined sheet: as good as or slightly better than separate images",
+    "averaging the single crop with the mirrored pair: highest blacklegged value fell from 0.85 to 0.77, for about 2,300 extra tokens (about 1.4 points)"
+  ],
+  "what_did_not": [
+    "asking about the pale pattern with references: AUC 0.947 to 0.976, little or no gain over words",
+    "dog tick examples only (4+0): 0.969",
+    "one pair (1+1): 0.950 on the group choice",
+    "blurry and glare photos as references: 0.955, 31/67 cleared at one miss",
+    "more than 2 per species with the better photo set: 3+3 and 4+4 sheets 0.991 and 0.990 against 0.993",
+    "adding written field marks to the group options: 0.987 to 0.989 against 0.992 to 0.993",
+    "a guard for belly-up or hidden-shield photos: cleared 3 to 4 fewer dog ticks and stopped no miss",
+    "engorged reference photos: not tested, no clear CC0 engorged example in dev"
+  ],
+  "suspected_wrong_labels": [],
+  "label_notes": "Hardest cases looked at: 034 (belly up), 137 (belly up or damaged, pale patches) and 119 (very blurred, pale patch) are labelled blacklegged and plausible; 064 and 079 (dog ticks) show no visible pattern; 075 is a pale engorged body with no shield visible.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2503.13792v1",
+      "used_for": "position bias in multi-image models, later images favoured"
+    },
+    {
+      "url": "https://arxiv.org/html/2607.00125",
+      "used_for": "same-class comparison between query and example image"
+    },
+    {
+      "url": "https://arxiv.org/html/2602.21854v1",
+      "used_for": "few-shot images do not reliably help, more are not always better"
+    },
+    {
+      "url": "https://arxiv.org/html/2506.07936v1",
+      "used_for": "performance can plateau or fall with more examples"
+    },
+    {
+      "url": "https://www.webvet.com/deer-tick-vs-dog-tick/",
+      "used_for": "scutum pattern and festoons"
+    }
+  ],
+  "sources_note": "read as search extracts, not full papers",
+  "risks": [
+    "the result depends on which 4 photos are used: AUC ran from 0.955 to 0.993 across 2+2 sets, and the winner was picked on dev, so expect some loss on new photos",
+    "gate failure from belly-up, damaged or very blurred blacklegged ticks, which reach 0.77 against a cutoff of 0.84",
+    "only American dog ticks stand for other here; lone star, brown dog and other species are untested",
+    "the zoom step often leaves the tick small",
+    "only the first photo of each case is used"
+  ]
+}

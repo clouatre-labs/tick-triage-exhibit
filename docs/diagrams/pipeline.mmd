@@ -1,9 +1,6 @@
 graph TD
-    PRE[Commit protocol, rubric and prompts] --> CONTROL[Run control]
-    PRE --> TREATMENT[Run treatment]
-    CONTROL --> SEAL[Seal group labels]
-    TREATMENT --> SEAL
-    SEAL --> SCORE[Score blind against the rubric]
-    SCORE --> ANALYSIS[Unblind and write analysis.json]
-    ANALYSIS --> CHECK[CI checks the analysis.json schema]
-    CHECK --> REPORT[Report results and figures]
+    PHOTO[Tick photo] --> ZOOM[Pick the best of nine crops]
+    ZOOM --> ASK[Ask clef-2 two questions]
+    ASK --> CUT{Average at least 0.60?}
+    CUT -->|Yes| CLEAR[Cleared: not blacklegged]
+    CUT -->|No| PERSON[Send to a person]

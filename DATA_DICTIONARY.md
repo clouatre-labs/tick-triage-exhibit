@@ -2,6 +2,12 @@
 
 This document defines the schema and field meanings for experiment data files in this repository. `validate_schema.py` enforces the required fields below; run `uv run python validate_schema.py` before every PR that touches `experiments/`.
 
+## Tuning files
+
+- `tuning/photos.csv`: one row per case. `set` (practice or hidden), `id`, `species`, `year`, `source` (record link), `photo_urls` (space-separated), `credit`, `license`.
+- `tuning/methods/<method>/predict.<set>.json`: one entry per case. `p_clear` is the score from 0 to 1 that the tick is not blacklegged; `label` is `blacklegged` or `other`; `tokens` and `calls` are the cost. A case is cleared when `p_clear` reaches the `CUTOFF` in that method's `predict.py`.
+- `tuning/methods/<method>/report.json`: the tuning agent's own report. The start method has none.
+
 ## Layout
 
 Each experiment directory `experiments/<slug>/` contains:

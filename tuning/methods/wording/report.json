@@ -1,0 +1,124 @@
+{
+  "dev_score": {
+    "gate_pass": true,
+    "score": 90.4,
+    "missed": "0/75",
+    "cleared": "64/75",
+    "auc": 0.987,
+    "stable": 0.973,
+    "tokens": 4270,
+    "errors": 0,
+    "baseline_score": 80.7
+  },
+  "cross_validation": {
+    "five_fold_200_repeats": {
+      "cutoff=train max": {
+        "clear": 0.898,
+        "miss": 0.017
+      },
+      "train max+0.05": {
+        "clear": 0.873,
+        "miss": 0.006
+      },
+      "train max+0.10": {
+        "clear": 0.823,
+        "miss": 0.001
+      }
+    },
+    "split_half_max+0.08_400_repeats": {
+      "final_method": {
+        "clear": 0.871,
+        "miss": 0.007
+      },
+      "baseline_question": {
+        "clear": 0.633,
+        "miss": 0.016
+      },
+      "nested_choice_among_31_candidates": {
+        "clear": 0.862,
+        "miss": 0.025
+      }
+    },
+    "cutoff_0.60": "highest blacklegged score is 0.52 on normal and 0.53 on mirrored photos; a normal fit to the logits puts 0.8% of blacklegged ticks above 0.60",
+    "caveat": "wordings were written after viewing dev failures, so resampling does not remove all optimism; the nested miss rate of 2.5% is above the 2% gate"
+  },
+  "variants_tried": {
+    "distinct_wordings": 21,
+    "two_question_call": 1,
+    "score_mixes": 4,
+    "candidates_compared": 31,
+    "uncached_calls_approx": 2550,
+    "note": "12 wordings were first screened bundled in one call; bundling shifts answers, so the leaders were re-run in the exact form used"
+  },
+  "final_questions": {
+    "pale_detail": {
+      "type": "noul",
+      "instructions": "Look at the scutum, the hard shield just behind the tick's head, in image 1. Does it carry pale ornamentation: cream, white or silver marbling, streaks or a pale patch, as on an American dog tick?",
+      "criteria": {
+        "true": "Pale marks are part of the shield. Female: a small whitish or cream marbled shield behind the head, still visible when the body is swollen. Male: pale lines and streaks over the whole back.",
+        "false": "The shield is one plain dark colour; or the only light areas are shine, flash glare, a pale or orange body behind a dark shield, gut showing through a translucent young tick, or a grey swollen body; or the shield is not visible, for example the tick is seen from below."
+      }
+    },
+    "stage": {
+      "type": "choice",
+      "instructions": "Which description best fits the tick in image 1?",
+      "criteria": {
+        "dog_female": "small whitish or cream marbled shield behind the head, brown body",
+        "dog_male": "pale lines and streaks over the whole dark back",
+        "dog_engorged": "swollen grey or tan body with a pale marbled shield at the front",
+        "blacklegged_female": "plain dark shield, orange-red or brown body behind it",
+        "blacklegged_male": "whole back plain dark brown or black, thin pale rim at most",
+        "blacklegged_nymph": "tiny, translucent body with a plain dark shield",
+        "blacklegged_engorged": "swollen grey or brown body with a small plain dark shield at the front",
+        "underside_or_unclear": "seen from below, or too unclear to say"
+      }
+    }
+  },
+  "cutoff": 0.6,
+  "p_clear": "mean of pale_detail noul and the summed probability of the three dog_* options",
+  "what_helped": [
+    "Naming the scutum and where it sits, and describing how pale marks look on females, males and engorged females (alone in a call: AUC 0.970 to 0.979, dog ticks cleared with no miss 52 to 62)",
+    "Listing look-alikes in the false criterion: glare, orange or grey body behind a dark shield, gut showing through a nymph, underside view. Both halves of the criteria were needed; either alone was no better than baseline",
+    "A choice among visual descriptions per species and life stage (AUC 0.985 alone, 0.988 in the final call)",
+    "Asking both in one call and averaging: AUC 0.987, 67 cleared with no miss, mirrored AUC 0.984, about 4,270 tokens"
+  ],
+  "what_did_not": [
+    "Asking 'could this be a blacklegged tick?' without criteria (AUC 0.621)",
+    "Life-stage choice with species names only, no visual description (AUC 0.681)",
+    "'Is it certain it is not blacklegged?' (AUC 0.934)",
+    "Negative phrasing 'is the shield plain?' (AUC 0.958)",
+    "A 3-way ornate/plain/not visible choice (0.965-0.966) and a detailed 3-way species choice with mouthparts, festoons and legs (0.956-0.960)",
+    "Adding species names to the visual stage descriptions: AUC 0.990 but higher blacklegged outliers (0.83)"
+  ],
+  "suspected_wrong_labels": [
+    {
+      "none_confident": true,
+      "checked": "about 30 of the hardest crops viewed; 125 looked odd but its second photo fits an engorged blacklegged tick"
+    },
+    {
+      "id": "075",
+      "note": "fully engorged, no shield visible in the crop; label cannot be confirmed from it"
+    },
+    {
+      "id": "079",
+      "note": "near-silhouette; label cannot be confirmed from the crop"
+    }
+  ],
+  "sources": [
+    "https://www.cdc.gov/dpdx/ticks/index.html",
+    "https://www.inspq.qc.ca/en/identification-guide-ticks-found-quebec/detailed-description-ixodes-scapularis-or-black-legged-tick-or-deer-tick",
+    "https://extension.umn.edu/yard-and-garden-insects/ticks",
+    "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/wildlife/mammals/white-taileddeer/documents/tickhandbook.pdf",
+    "https://ohioline.osu.edu/factsheet/HYG-2073",
+    "https://capcvet.org/guidelines/ixodes-scapularis-and-ixodes-pacificus",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3910909/",
+    "https://eit-wagpress-prod.s3.amazonaws.com/media/documents/NC_Tick_Guide_v1.0_April_14_2023.pdf"
+  ],
+  "sources_note": "read as Brave extracts, not full pages; no eTick page was among the results. UMN says marks are hard to see on engorged ticks, while the Connecticut handbook (pa.gov copy) says they stay readily visible; the wording follows the latter for the shield only",
+  "risks": [
+    "The gate is a cliff: a few unusual blacklegged photos above 0.60 zero the score. Shiny, backlit, tiny or underside views score highest (055, 125, 063, 034)",
+    "Dev only holds two species; other ticks (lone star, brown dog, other Ixodes) are untested",
+    "Nymph evidence is thin: 3 blacklegged cases are marked Juvenile",
+    "The unchanged zoom step still cuts off or under-zooms some ticks (000, 077, 146, 064)"
+  ]
+}
