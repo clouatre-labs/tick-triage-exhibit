@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  lint-commits:
+    name: Lint Commits
+    permissions:
+      contents: read
+    uses: clouatre-labs/.github/.github/workflows/lint-commits.yml@1a25e6aa771dee342aa28c9f814b6785ba296e10 # main
+    with:
+      base-sha: ${{ github.event.pull_request.base.sha }}
+      head-sha: ${{ github.event.pull_request.head.sha }}
+      label: ${{ github.event.repository.visibility == 'public' && 'ubuntu-26.04-arm' || 'oci-arm' }}
+
+  # Reusable secret scan, zizmor, markdownlint, and runner-policy audit from
+  # clouatre-labs/.github (non-SARIF variant works on both public and private repos).
+  security-lint:
+    name: Security Result
+    permissions:
+      contents: read
+    uses: clouatre-labs/.github/.github/workflows/security-lint.yml@1a25e6aa771dee342aa28c9f814b6785ba296e10 # main
+    with:
+      label: ${{ github.event.repository.visibility == 'public' && 'ubuntu-26.04-arm' || 'oci-arm' }}
+      reuse: false
+
+  schema-check:
+    name: Schema Check
+    runs-on: ${{ github.event.repository.visibility == 'public' && 'ubuntu-26.04-arm' || 'oci-arm' }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Validate experiment schemas
+        run: |
+          uv run python validate_schema.py --self-test
+          uv run python validate_schema.py
+
+  # Single required aggregate check: add project jobs to `needs` as the repo grows.
+  ci-result:
+    name: CI Result
+    runs-on: ${{ github.event.repository.visibility == 'public' && 'ubuntu-26.04-arm' || 'oci-arm' }}
+    timeout-minutes: 2
+    needs: [lint-commits, security-lint, schema-check]
+    if: always()
+    permissions: {}
+    steps:
+      - name: Verify all jobs passed or were skipped
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          if [[ "$FAILED" == "true" ]]; then
+            echo "::error::One or more CI jobs failed or were cancelled."
+            exit 1
+          fi
+          echo "All CI jobs passed or were skipped."
