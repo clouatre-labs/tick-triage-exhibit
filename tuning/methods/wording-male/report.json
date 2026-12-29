@@ -1,0 +1,16 @@
+{
+ "arm": "wording-male",
+ "protocol": "tuning/ablation-2026-12-29/protocol.md",
+ "variants_tried": "2 requests: baseline zoom (cached) + judging criteria with male pale lines over whole back and underside views named in pale_detail.criteria.false",
+ "score": 86.0,
+ "missed_blacklegged": "0/75",
+ "cleared_dog": "59/75",
+ "auc": 0.984,
+ "mirror_stability": 0.94,
+ "mean_tokens_per_photo": 4313,
+ "total_tokens_original_orientation": 646891,
+ "est_cost_per_photo_usd": 0.00207,
+ "error_count": 0,
+ "error_rate": 0.0,
+ "error_photo_ids": []
+}

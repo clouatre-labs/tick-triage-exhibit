@@ -1,0 +1,17 @@
+{
+ "arm": "fullphoto",
+ "protocol": "tuning/ablation-2026-12-29/protocol.md",
+ "variants_tried": "1 request: full photo, guard-encode to <= 8000 px only if > 8 MiB or 24 MP",
+ "score": 88.7,
+ "missed_blacklegged": "0/75",
+ "cleared_dog": "62/75",
+ "auc": 0.981,
+ "mirror_stability": 0.987,
+ "mean_tokens_per_photo": 1453,
+ "total_tokens_original_orientation": 217971,
+ "est_cost_per_photo_usd": 0.0007,
+ "error_count": 0,
+ "error_rate": 0.0,
+ "error_photo_ids": [],
+ "guarded_photo_ids": []
+}

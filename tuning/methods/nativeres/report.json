@@ -1,0 +1,16 @@
+{
+ "arm": "nativeres",
+ "protocol": "tuning/ablation-2026-12-29/protocol.md",
+ "variants_tried": "2 requests: baseline zoom (cached) + judge crop at native resolution (no resize)",
+ "score": 91.3,
+ "missed_blacklegged": "0/75",
+ "cleared_dog": "65/75",
+ "auc": 0.987,
+ "mirror_stability": 0.98,
+ "mean_tokens_per_photo": 4270,
+ "total_tokens_original_orientation": 640441,
+ "est_cost_per_photo_usd": 0.00205,
+ "error_count": 0,
+ "error_rate": 0.0,
+ "error_photo_ids": []
+}
