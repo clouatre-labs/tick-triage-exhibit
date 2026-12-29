@@ -24,6 +24,8 @@ The final test is complete: [results](final-test/RESULTS.md), [protocol](final-t
 
 *The frozen method, two model calls per photo. Source: `docs/diagrams/pipeline.mmd`; code: `tuning/methods/wording/predict.py`.*
 
+Why zoom before judging: clef-2 reads any image at about one megapixel (a 1,024-token cap per image), so cropping first concentrates those pixels on the tick; tuning measured a ~9% zoom failure rate and ~17% small-tick crops, and a [registered ablation](tuning/ablation-2026-12-29/protocol.md) now tests full-photo, grid, native-resolution and cheaper-model alternatives against it.
+
 ## Final test results
 
 | Method | Blacklegged wrongly cleared | Dog ticks cleared | Cost per photo |

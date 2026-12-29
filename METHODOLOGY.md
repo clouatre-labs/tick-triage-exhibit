@@ -29,6 +29,10 @@ Four AI agents (Claude Opus) each took one approach: question wording, combined 
 
 The wording method was chosen because the top methods were close and it was the simplest and cheapest of them. That choice used the hidden set, so only the final test can give an unbiased result.
 
+## Second tuning round (2026-12)
+
+After the final test we registered a fine-tune round, [tuning/ablation-2026-12-29/protocol.md](tuning/ablation-2026-12-29/protocol.md), asking which request shape, crop resolution, question wording and model clear the most dog ticks at the same miss gate. The motivation is on the record: clef-2 tokenizes any image to at most 1,024 tokens (about one megapixel after downscaling), so the 9-tile zoom spends that budget on the tick; the first round never tested judging the full photo, a single-request grid, native-resolution crops, or the zoom answer's probability margin, and no clef model publishes image benchmarks, so model choice (clef-flash, clef-omni) is measured here rather than assumed. Discipline is unchanged: practice set only, the hidden set scored once for the finalist, and the frozen method and published final test stay untouched.
+
 ## Final test
 
 See [final-test/PROTOCOL.md](final-test/PROTOCOL.md). It was [published on Zenodo](https://doi.org/10.5281/zenodo.25733164) before any test photo was judged. See [final-test/RESULTS.md](final-test/RESULTS.md) for the outcome.
