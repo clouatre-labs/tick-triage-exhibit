@@ -7,7 +7,7 @@
 
 </div>
 
-Can an untrained, low-cost decision model clear tick photos that do not show a blacklegged tick, and send the rest to a person? **Outcome: in a pre-registered test on 400 photos, clef-2 cleared 159 of 200 American dog ticks and wrongly cleared 1 of 200 blacklegged ticks, for about $0.001 per photo. Claude Opus 5.6 cleared 190 and wrongly cleared none, for about $0.008. A second pre-registered run on 339 fresh photos then showed the deployed end-to-end route: clef-2 first, with Opus 5.6 escalating on unclear photos, clears 188 of 200 dog ticks with the same single blacklegged wrongful clear, at $0.0047 per photo.**
+Can an untrained, low-cost decision model clear tick photos that do not show a blacklegged tick, and send the rest to a person? **Outcome: in a pre-registered test on 400 photos, clef-2 cleared 159 of 200 American dog ticks and wrongly cleared 1 of 200 blacklegged ticks, for about $0.001 per photo. Claude Opus 5.6 cleared 190 and wrongly cleared none, for about $0.008. In a second registered run on 339 new photos, passing clef-2's unclear photos to Opus 5.6 raised dog ticks cleared from 167 to 188 of 200, with 1 of 139 blacklegged ticks wrongly cleared, for about $0.005 per photo; a cheaper two-stage route failed its safety gate.**
 
 > [!WARNING]
 > This is a research exhibit, not a diagnostic tool. "Cleared" means "not a blacklegged tick", never "safe": other ticks can carry other diseases. To have a tick identified in Canada, use [eTick.ca](https://www.etick.ca/).
