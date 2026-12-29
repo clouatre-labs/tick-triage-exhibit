@@ -81,5 +81,5 @@ Secondary, not gated:
   (mean 1,445). Total 1,932,953 tokens, about $0.46 at $0.24/M.
 - **Twostage margin distribution** (|p_clear − 0.60|, for furet `min_margin` reporting and hwo
   gate margins): median 0.286, quartiles 0.192 / 0.465, minimum 0.0003, maximum 0.585. The
-  band 0.55–0.65 holds 8 of 339 photos, so the 0.60 cutoff sits on a thin slice of the
+  band 0.55–0.65 holds 11 of 339 photos, so the 0.60 cutoff sits on a thin slice of the
   distribution: few decisions are near the line, and nudging the cutoff would move few photos.

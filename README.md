@@ -46,10 +46,10 @@ A second pre-registered run ([final-test-2/](final-test-2/RESULTS.md)) judged 33
 |---|---|---|---|
 | Frozen clef-2 | 167/200 | 1/139 (up to 3.9%) | $0.0010 |
 | Frozen clef-2 → Opus 5.6 on unclear photos | **188/200** | **1/139** | $0.0047 |
-| Full photo, one call | 164/200 | 2/139 | $0.0004 |
+| Full photo, one call | 164/200 | 2/139 | $0.0003 |
 | Two-stage (full photo, escalate unclear to zoom+judge) | 174/200 | 3/139 (miss gate failed) | $0.0005 |
 
-The cascade is the recommended route: Opus added 21 dog-tick clears and zero blacklegged wrongful clears, and once the cost of a professional review (roughly $0.25–5 per case) is priced in, it is also the cheapest option — an unclear photo sent to a person costs 30–500 Opus calls. Sending a photo to a person is the expensive path, not the free one.
+The cascade is the recommended route: Opus added 21 dog-tick clears and zero blacklegged wrongful clears, and once the cost of a professional review (roughly $0.25–5 per case) is priced in, it is also the cheapest option — an unclear photo sent to a person costs 35–700 Opus calls. Sending a photo to a person is the expensive path, not the free one.
 
 ## Tuning results
 

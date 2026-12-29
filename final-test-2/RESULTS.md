@@ -34,7 +34,7 @@ what blocks deployment of the twostage routes as registered. On this evidence th
 frozen->opus routes remain the safe choice for a person's queue: they wrongly cleared 1
 blacklegged tick in 139; every twostage variant cleared 3.
 
-For furet and hwo: the escalation band around 0.60 is thin (8 of 339 photos within ±0.05), and
+For furet and hwo: the escalation band around 0.60 is thin (11 of 339 photos within ±0.05), and
 twostage's median decision margin is 0.286; see `analysis.md` for the full distribution.
 
 ## Hand review (AI review by the runner agent, per the protocol's stated convention)
@@ -146,7 +146,7 @@ Breakevens: band 0.30 beats frozen-only above P = $0.02; band 0.20 beats it
 above P = $0.06; the full cascade beats band 0.20 above P = $0.36. At any
 realistic expert-review price the full cascade is simultaneously the cheapest
 and the most accurate route, and every Opus call that clears a dog tick
-removes a person case worth 30-500 Opus calls. `hwo judge` on the same
+removes a person case worth 35-700 Opus calls at the recorded $0.0071 mean call cost. `hwo judge` on the same
 accounting: `opus_needed` noul 0.942; policy choice band_0.20 (0.488, low
 confidence) as the min-max option; full-cascade robustness 1.75/3. Recorded
 choice, pending the post-hoc caveat above: **frozen + full cascade**, with
