@@ -41,6 +41,8 @@ Opus called all three blacklegged. None of the three labels looks wrong.
 
 Sending only the photos clef-2 does not clear to Opus would have cleared 190 of 200 dog ticks, the same as Opus alone, with the one clef-2 miss kept. It would have cost $0.0054 per photo instead of $0.0079, or 32% less. This was worked out after seeing the results, on a set where half the ticks are dog ticks. Treat it as an idea to test.
 
+Reweighted to 62% dog ticks, close to the share eTick receives, the estimate is $0.00476 per photo instead of $0.00795, or 40% less. It treats every other photo as a blacklegged tick.
+
 ## Cost by step
 
 | Step | Input tokens | Output tokens | Price per million | Cost per photo |
