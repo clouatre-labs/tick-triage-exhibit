@@ -51,7 +51,8 @@ Wrongly cleared blacklegged:
 - **b286** (small dark tick on white paper beside a ruler): strong glare and white speckling at
   the body edges mimic pale streaking. The frozen judge itself cleared it (frozen's only
   blacklegged miss); fullphoto was unclear but the escalated judge cleared it again, so
-  twostage cleared too. Opus on the frozen crop did not clear it.
+  twostage cleared too. Both routes cleared it at stage 1, so no Opus call ever happened
+  for this photo.
 - **b315** (blurry tick on weathered wood): out of focus, with a pale blue-white flash sheen
   across the mid-body that reads as ornamentation. fullphoto cleared; twostage cleared without
   consulting Opus; frozen->opus Opus did not clear it.
@@ -101,3 +102,26 @@ zoom+judge path resisted (b277, b315) or caught only after a fresh judge call (b
 4. **Smoke-test photos retained.** The three smoke-test photos (`b000`–`b002`) were judged once
    during the smoke test and kept in `raw.jsonl`; they were never re-judged, so the one-pass
    rule holds.
+
+## Opus-band sweep (post-hoc, offline, no new calls)
+
+Opus was called on every stage-1-unclear photo (171 frozen, 162 twostage), but
+the unclear pool is dominated by confidently blacklegged photos: 105 of
+frozen's 171 unclear photos score below 0.20, and Opus added only 2 dog clears
+across those 105 calls. Sweeping the escalation rule (call Opus only when the
+stage-1 `p_clear` is at least `b`) over the stored answers, frozen->opus:
+
+| band `b` | Opus calls | Opus $ | +dog clears | BL added by Opus | route: dog cleared / BL wrongly |
+|---|---|---|---|---|---|
+| 0.00 (as run) | 171 | $1.24 | 21 | 0 | 188 / 1 |
+| 0.20 | 66 | $0.51 | 19 | 0 | 186 / 1 |
+| 0.30 | 40 | $0.33 | 16 | 0 | 183 / 1 |
+| 0.40 | 19 | $0.16 | 12 | 0 | 179 / 1 |
+| 0.50 | 8 | $0.06 | 7 | 0 | 174 / 1 |
+
+Opus added no blacklegged wrongful clear in any band in either arm; the
+cascades' blacklegged risk equals stage 1's own. A `b = 0.30` policy makes
+77% fewer Opus calls for 91.5% dog clears (183/200) instead of 94% (188/200),
+at about $0.0020 end-to-end per photo instead of $0.0047. The band is chosen
+post hoc on this sample; a fresh confirmation run stays the discipline before
+deployment. Post-hoc, like the final test's cascade estimate.

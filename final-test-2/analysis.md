@@ -32,7 +32,7 @@ the interval's upper end below 5%; it is 6.2%, so the gate fails. The count equa
 | twostage | 2,025 | $0.00049 |
 
 Twostage = fullphoto call (1,445 tokens) plus the frozen judge call on the 173 escalated
-photos (196,681 tokens over those calls, 580 tokens/photo amortised over all 339 photos); the
+photos (196,792 tokens over those calls, 580 tokens/photo amortised over all 339 photos); the
 tile call is not part of twostage as deployed.
 
 ### H4 — twostage->opus within 2 dog-tick clears of frozen->opus: PASS
@@ -65,8 +65,8 @@ Secondary, not gated:
 - **fullphoto alone:** 164/200 dog cleared, 2/139 blacklegged wrongly cleared, at $0.00035/photo
   — one third of frozen's tokens, matching phase A's estimate, but it clears fewer dog ticks
   than frozen (164 vs 167).
-- **McNemar, frozen vs twostage:** blacklegged — frozen clears 1 twostage does not (`b286`),
-  twostage clears 2 frozen does not (`b277`, `b315`), exact p = 0.5. Dog ticks — frozen clears
+- **McNemar, frozen vs twostage:** blacklegged — frozen clears 0 twostage does not, twostage
+  clears 2 frozen does not (`b277`, `b315`; both routes cleared `b286`), exact p = 0.5. Dog ticks — frozen clears
   0 twostage does not, twostage clears 7 frozen does not, exact p = 0.016: the twostage gain is
   entirely on dog ticks, and its blacklegged losses are the cost.
 - **Canada/US:** no Canadian photo could be selected (Departures); US-only numbers equal the
