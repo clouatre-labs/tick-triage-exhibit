@@ -125,3 +125,30 @@ cascades' blacklegged risk equals stage 1's own. A `b = 0.30` policy makes
 at about $0.0020 end-to-end per photo instead of $0.0047. The band is chosen
 post hoc on this sample; a fresh confirmation run stays the discipline before
 deployment. Post-hoc, like the final test's cascade estimate.
+
+### Total cost with person review priced (correction of the above)
+
+Per-photo Opus cost is not the right objective: an unclear photo sent to a
+person costs a professional review (P), anchored at roughly $0.25-5 per case
+(eTick identifies by professionals; 2026 annotation benchmarks price expert
+labels at $0.20-5 and trained in-house reviewers around $0.30 per label).
+Pricing person cases in, total cost per photo (339-photo run):
+
+| route | P=$0.25 | P=$1.00 | P=$3.00 |
+|---|---|---|---|
+| person reviews everything | $0.2500 | $1.0000 | $3.0000 |
+| frozen only | $0.1271 | $0.5054 | $1.5143 |
+| band 0.30 | $0.1163 | $0.4592 | $1.3737 |
+| band 0.20 | $0.1146 | $0.4509 | $1.3477 |
+| full cascade (as run) | $0.1153 | $0.4472 | $1.3321 |
+
+Breakevens: band 0.30 beats frozen-only above P = $0.02; band 0.20 beats it
+above P = $0.06; the full cascade beats band 0.20 above P = $0.36. At any
+realistic expert-review price the full cascade is simultaneously the cheapest
+and the most accurate route, and every Opus call that clears a dog tick
+removes a person case worth 30-500 Opus calls. `hwo judge` on the same
+accounting: `opus_needed` noul 0.942; policy choice band_0.20 (0.488, low
+confidence) as the min-max option; full-cascade robustness 1.75/3. Recorded
+choice, pending the post-hoc caveat above: **frozen + full cascade**, with
+the 0.20 band as the documented cost lever if P is ever measured below
+$0.36.
