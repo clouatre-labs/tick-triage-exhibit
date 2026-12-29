@@ -22,6 +22,13 @@ This document defines the schema and field meanings for experiment data files in
 - `final-test-2/steps.csv`: one row per clef-2 call: `id`, `step`, `tokens`.
 - `final-test-2/analysis.md`: registered analysis output; `RESULTS.md`: the reading; `validation.md`: independent recomputation verdicts.
 
+## Third final test files (final-test-3/)
+
+- `final-test-3/photos.csv`: one row per photo, same columns as `final-test/photos.csv`. All photos are CC BY-NC or CC BY-NC-SA.
+- `final-test-3/check.jsonl` and `raw.jsonl`: one line per photo. `wording` and `ref` (the `autocrop-ref` method) hold `p_clear`, `tokens` and `calls`; `ref.det` is the detector's score; `zoom_tokens` is the part of `wording` tokens spent on the zoom step; `opus` holds `answer`, tokens and `usd`. A failed call holds `error` instead.
+- `tuning/agreement-2026-12-29/raw.jsonl`: one line per phase B photo. `ref` is as above; `opus` is filled only where `wording` cleared the photo and `autocrop-ref` did not.
+- `tuning/ablation-2026-12-29-c/bar.jsonl`: Opus answers for the hidden set, on the `wording` crop (`tile`) and the detector crop (`auto`).
+
 ## Layout
 
 Each experiment directory `experiments/<slug>/` contains:
