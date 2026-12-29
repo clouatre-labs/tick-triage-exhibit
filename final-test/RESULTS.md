@@ -41,6 +41,20 @@ Opus called all three blacklegged. None of the three labels looks wrong.
 
 Sending only the photos clef-2 does not clear to Opus would have cleared 190 of 200 dog ticks, the same as Opus alone, with the one clef-2 miss kept. It would have cost $0.0054 per photo instead of $0.0079, or 32% less. This was worked out after seeing the results, on a set where half the ticks are dog ticks. Treat it as an idea to test.
 
+## Cost by step
+
+| Step | Input tokens | Output tokens | Price per million | Cost per photo |
+|---|---|---|---|---|
+| clef-2 zoom, nine crops | 3,164 | 0 | $0.24 | $0.00076 |
+| Tuned clef-2 judging, one crop | 1,164 | 0 | $0.24 | $0.00028 |
+| Untuned clef-2 judging, one crop | 788 | 0 | $0.24 | $0.00019 |
+| Opus judging, the same crop | 1,635 | 30 | $4 in, $20 out | $0.00714 |
+
+- **Judging call only:** Opus cost 25.5 times as much as tuned clef-2.
+- **Full route:** 7.6 times, because both routes include the clef-2 zoom, which is 73% of the tuned method's cost.
+
+Figures are means over 400 photos. clef-2 costs are tokens times list price; Opus costs are the amounts OpenRouter returned. Tokens per call are in [steps.csv](steps.csv). This section was added after version 1.0.0 was archived.
+
 ## Timing and repeatability, not registered
 
 Measured after the final test by `timing.py`, on the 20 practice photos of `check.jsonl`, one at a time from one computer.
