@@ -5,12 +5,13 @@ Needs hwo and OPENROUTER_API_KEY. Finished photos are kept, so a stopped run res
 """
 import base64, csv, datetime, importlib.util, io, json, os, sys, tempfile, time, urllib.request
 
-import lib  # tuning/lib.py; ask() is patched below BEFORE the method modules bind it
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 TUNING = os.path.join(HERE, "..", "tuning")
 os.environ.setdefault("TICK_CACHE", os.path.join(HERE, "cache"))
 sys.path.insert(0, TUNING)
+
+import lib  # tuning/lib.py; ask() is patched below BEFORE the method modules bind it
+
 BUDGET_USD = 10.0
 CUTOFF = 0.60
 OPUS = "anthropic/claude-opus-5.6"
