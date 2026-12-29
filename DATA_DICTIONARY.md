@@ -12,6 +12,7 @@ This document defines the schema and field meanings for experiment data files in
 
 - `final-test/photos.csv`: one row per test photo, with species, country, year, source record, photo link, credit and licence.
 - `final-test/check.jsonl` and `raw.jsonl`: one line per photo. `tuned` and `untuned` hold `p_clear` and `tokens`; `opus` holds `answer`, tokens and `usd`. A failed call holds `error` instead.
+- `final-test/timing.jsonl`: the same fields for 20 practice photos, plus `clef_seconds`, `opus_seconds` and `same_decision`, which compares with `check.jsonl`.
 
 ## Layout
 

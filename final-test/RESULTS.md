@@ -41,6 +41,15 @@ Opus called all three blacklegged. None of the three labels looks wrong.
 
 Sending only the photos clef-2 does not clear to Opus would have cleared 190 of 200 dog ticks, the same as Opus alone, with the one clef-2 miss kept. It would have cost $0.0054 per photo instead of $0.0079, or 32% less. This was worked out after seeing the results, on a set where half the ticks are dog ticks. Treat it as an idea to test.
 
+## Timing and repeatability, not registered
+
+Measured after the final test by `timing.py`, on the 20 practice photos of `check.jsonl`, one at a time from one computer.
+
+- **Time per photo:** tuned clef-2 took a median of 1.2 seconds for its two calls (0.8 to 1.6). Opus took 2.0 seconds more on the finished crop (1.8 to 4.8).
+- **Repeatability:** both models made the same 20 decisions as in the earlier run, and the clef-2 scores were unchanged to three decimals.
+
+Twenty photos cannot show how either model behaves under load or on borderline photos. This section was added after version 1.0.0 was archived.
+
 ## Departures from the protocol
 
 - The photo review was done by an AI agent running Claude Opus 5.6, the same model as one of the methods, and it could see the scores and labels. A person has not checked it.
