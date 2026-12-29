@@ -1,0 +1,16 @@
+{
+ "arm": "zoom4",
+ "protocol": "tuning/ablation-2026-12-29/protocol.md",
+ "variants_tried": "2 requests: 2x2 quarter tiles (700 px), judge on chosen quarter, clef-2",
+ "score": 59.2,
+ "missed_blacklegged": "1/75",
+ "cleared_dog": "30/75",
+ "auc": 0.899,
+ "mirror_stability": 0.927,
+ "mean_tokens_per_photo": 2606,
+ "total_tokens_original_orientation": 390846,
+ "est_cost_per_photo_usd": 0.00125,
+ "error_count": 0,
+ "error_rate": 0.0,
+ "error_photo_ids": []
+}
