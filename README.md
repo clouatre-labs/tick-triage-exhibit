@@ -14,7 +14,7 @@ Can an untrained, low-cost decision model clear tick photos that do not show a b
 
 ## Status
 
-The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
+The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). The frozen protocol was deposited as Zenodo v0.1.0 before any test photo was judged; later versions archive the answers, results and timing data. Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
 
 ## Method
 
@@ -33,6 +33,8 @@ The final test is complete: [results](final-test/RESULTS.md), [protocol](final-t
 | Claude Opus 5.6 | 0/200 (up to 1.8%) | 190/200 (91.0% to 97.6%) | $0.0079 |
 
 *Exact 95% intervals. The Opus cost includes the clef-2 zoom step. The wording was tuned for clef-2, not for Opus. Source: `final-test/raw.jsonl`.*
+
+Per 1,000 photos, the judging call costs $0.28 for tuned clef-2 and $7.14 for Opus 5.6 (25.5×); both routes also pay the clef-2 zoom step ($0.76), which narrows the full route to $1.04 vs $7.90 (7.6×). Source: `final-test/RESULTS.md`.
 
 ## Tuning results
 
@@ -61,6 +63,7 @@ The top methods are too close to separate, so the simplest and cheapest of them 
 - `tuning/`: photo list, scoring script and one directory per method
 - `final-test/`: protocol, photo list, scripts, raw answers and results of the final test
 - `experiments/`: template fixture only; it keeps the schema check running
+- `docs/`: diagrams and repo standards; `validate_schema.py` checks the data schemas
 - [METHODOLOGY.md](METHODOLOGY.md): design, rubric and data sources
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md): file formats
 
@@ -83,4 +86,4 @@ The last command recomputes the final test results from the saved answers and ne
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). The dataset is [10.5281/zenodo.25733399](https://doi.org/10.5281/zenodo.25733399). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164).
+See [CITATION.cff](CITATION.cff). The dataset is [10.5281/zenodo.25733399](https://doi.org/10.5281/zenodo.25733399). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164). For a version-agnostic citation, use the concept DOI [10.5281/zenodo.25733163](https://doi.org/10.5281/zenodo.25733163).

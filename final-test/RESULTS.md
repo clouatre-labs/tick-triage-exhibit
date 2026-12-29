@@ -43,6 +43,8 @@ Sending only the photos clef-2 does not clear to Opus would have cleared 190 of 
 
 Reweighted to 62% dog ticks, close to the share eTick receives, the estimate is $0.00476 per photo instead of $0.00795, or 40% less. It treats every other photo as a blacklegged tick.
 
+The $0.0079 figure is the exact per-photo mean over all 400 photos; $0.00795 reweights the mix and uses each group's mean cost. The two methods differ by 0.6%.
+
 ## Cost by step
 
 | Step | Input tokens | Output tokens | Price per million | Cost per photo |
