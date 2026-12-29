@@ -15,6 +15,13 @@ This document defines the schema and field meanings for experiment data files in
 - `final-test/timing.jsonl`: the same fields for 20 practice photos, plus `clef_seconds`, `opus_seconds` and `same_decision`, which compares with `check.jsonl`.
 - `final-test/steps.csv`: one row per clef-2 call, with the step (`zoom`, `judge_tuned`, `judge_untuned`) and its tokens. Rows are sorted by step and size, not by photo.
 
+## Phase B files (final-test-2/)
+
+- `final-test-2/photos.csv`: one row per photo: `id`, `species`, `country`, `year`, `source`, `photo_urls` (space-separated), `credit`, `license`. Ids repeat across sets in `tuning/photos.csv` but are unique here.
+- `final-test-2/raw.jsonl`: one line per photo. `frozen`, `fullphoto` and `twostage` hold `p_clear`, `decision`, `tokens` and `calls` (`twostage` adds `escalated`); `frozen_opus` and `twostage_opus` hold the Opus `answer`, `decision`, token counts and `usd` when that photo was unclear in the stage-1 route; `steps` lists the photo's clef calls.
+- `final-test-2/steps.csv`: one row per clef-2 call: `id`, `step`, `tokens`.
+- `final-test-2/analysis.md`: registered analysis output; `RESULTS.md`: the reading; `validation.md`: independent recomputation verdicts.
+
 ## Layout
 
 Each experiment directory `experiments/<slug>/` contains:

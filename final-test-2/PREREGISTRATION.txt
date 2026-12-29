@@ -1,0 +1,6 @@
+Phase B pre-registration
+=========================
+
+Protocol, runner prompt and scorer prompt frozen at commit 3f62a2f6930ecbdd99f70fc09b23d15607e8fca9
+(2026-12-29, before photo selection or any model call).
+Zenodo version follows the run, as in phase A.

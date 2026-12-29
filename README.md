@@ -7,14 +7,14 @@
 
 </div>
 
-Can an untrained, low-cost decision model clear tick photos that do not show a blacklegged tick, and send the rest to a person? **Outcome: in a pre-registered test on 400 photos, clef-2 cleared 159 of 200 American dog ticks and wrongly cleared 1 of 200 blacklegged ticks, for about $0.001 per photo. Claude Opus 5.6 cleared 190 and wrongly cleared none, for about $0.008.**
+Can an untrained, low-cost decision model clear tick photos that do not show a blacklegged tick, and send the rest to a person? **Outcome: in a pre-registered test on 400 photos, clef-2 cleared 159 of 200 American dog ticks and wrongly cleared 1 of 200 blacklegged ticks, for about $0.001 per photo. Claude Opus 5.6 cleared 190 and wrongly cleared none, for about $0.008. A second pre-registered run on 339 fresh photos then showed the deployed end-to-end route: clef-2 first, with Opus 5.6 escalating on unclear photos, clears 188 of 200 dog ticks with the same single blacklegged wrongful clear, at $0.0047 per photo.**
 
 > [!WARNING]
 > This is a research exhibit, not a diagnostic tool. "Cleared" means "not a blacklegged tick", never "safe": other ticks can carry other diseases. To have a tick identified in Canada, use [eTick.ca](https://www.etick.ca/).
 
 ## Status
 
-The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). The frozen protocol was deposited as Zenodo v0.1.0 before any test photo was judged; later versions archive the answers, results and timing data. Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
+The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). The frozen protocol was deposited as Zenodo v0.1.0 before any test photo was judged; later versions archive the answers, results and timing data. Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649). A registered ablation of request shapes and models ([tuning/ablation-2026-12-29/](tuning/ablation-2026-12-29/results.md)) and a second pre-registered run on end-to-end routes ([final-test-2/](final-test-2/RESULTS.md)) are complete; their records are frozen at their pre-registration commits, with Zenodo versions to follow.
 
 ## Method
 
@@ -24,7 +24,7 @@ The final test is complete: [results](final-test/RESULTS.md), [protocol](final-t
 
 *The frozen method, two model calls per photo. Source: `docs/diagrams/pipeline.mmd`; code: `tuning/methods/wording/predict.py`.*
 
-Why zoom before judging: clef-2 reads any image at about one megapixel (a 1,024-token cap per image), so cropping first concentrates those pixels on the tick; tuning measured a ~9% zoom failure rate and ~17% small-tick crops, and a [registered ablation](tuning/ablation-2026-12-29/protocol.md) now tests full-photo, grid, native-resolution and cheaper-model alternatives against it.
+Why zoom before judging: clef-2 reads any image at about one megapixel (a 1,024-token cap per image), so cropping first concentrates those pixels on the tick. Tuning measured a ~9% zoom failure rate and ~17% small-tick crops; the [registered ablation](tuning/ablation-2026-12-29/results.md) then kept the zoom: full-photo judging cleared fewer dog ticks, non-overlapping tiles lost a third of them, and clef-flash and clef-omni lost badly on this task.
 
 ## Final test results
 
@@ -37,6 +37,19 @@ Why zoom before judging: clef-2 reads any image at about one megapixel (a 1,024-
 *Exact 95% intervals. The Opus cost includes the clef-2 zoom step. The wording was tuned for clef-2, not for Opus. Source: `final-test/raw.jsonl`.*
 
 Per 1,000 photos, the judging call costs $0.28 for tuned clef-2 and $7.14 for Opus 5.6 (25.5×); both routes also pay the clef-2 zoom step ($0.76), which narrows the full route to $1.04 vs $7.90 (7.6×). Source: `final-test/RESULTS.md`.
+
+## End-to-end routes
+
+A second pre-registered run ([final-test-2/](final-test-2/RESULTS.md)) judged 339 fresh photos (200 dog ticks; every Canadian photographer had already been used) once per route, cutoff 0.60 everywhere:
+
+| Route | Dog ticks cleared | Blacklegged wrongly cleared | Model cost per photo |
+|---|---|---|---|
+| Frozen clef-2 | 167/200 | 1/139 (up to 3.9%) | $0.0010 |
+| Frozen clef-2 → Opus 5.6 on unclear photos | **188/200** | **1/139** | $0.0047 |
+| Full photo, one call | 164/200 | 2/139 | $0.0003 |
+| Two-stage (full photo, escalate unclear to zoom+judge) | 174/200 | 3/139 (miss gate failed) | $0.0005 |
+
+The cascade is the recommended route: Opus added 21 dog-tick clears and zero blacklegged wrongful clears, and once the cost of a professional review (roughly $0.25–5 per case) is priced in, it is also the cheapest option — an unclear photo sent to a person costs 35–700 Opus calls. Sending a photo to a person is the expensive path, not the free one.
 
 ## Tuning results
 
@@ -62,8 +75,9 @@ The top methods are too close to separate, so the simplest and cheapest of them 
 
 ## Repository layout
 
-- `tuning/`: photo list, scoring script and one directory per method
+- `tuning/`: photo list, scoring script and one directory per method; `tuning/ablation-2026-12-29/`: the registered shape/model ablation
 - `final-test/`: protocol, photo list, scripts, raw answers and results of the final test
+- `final-test-2/`: the phase-B end-to-end route comparison, same layout
 - `experiments/`: template fixture only; it keeps the schema check running
 - `docs/`: diagrams and repo standards; `validate_schema.py` checks the data schemas
 - [METHODOLOGY.md](METHODOLOGY.md): design, rubric and data sources
@@ -71,15 +85,16 @@ The top methods are too close to separate, so the simplest and cheapest of them 
 
 ## Reproduction
 
-Install [uv](https://docs.astral.sh/uv/) and `hwo`, set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, then run:
+Install [uv](https://docs.astral.sh/uv/) and `hwo`, set `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and (for the phase-B routes) `OPENROUTER_API_KEY`, then run:
 
 ```bash
 uv run --with pillow python tuning/fetch.py
 PYTHONPATH=tuning uv run --with pillow --with numpy python tuning/score.py tuning/methods/wording/predict.py tuning/sets/hidden
 uv run python final-test/analyse.py
+uv run python final-test-2/analyse.py
 ```
 
-The last command recomputes the final test results from the saved answers and needs no account.
+The last two commands recompute each run's results from the saved answers and need no account.
 
 ## Licences
 
