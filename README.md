@@ -2,7 +2,7 @@
 
 # Tick Photo Triage Exhibit
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733399.svg)](https://doi.org/10.5281/zenodo.25733399)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733163.svg)](https://doi.org/10.5281/zenodo.25733163)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 </div>
@@ -14,7 +14,7 @@ Can an untrained, low-cost decision model clear tick photos that do not show a b
 
 ## Status
 
-The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). The frozen protocol was deposited as Zenodo v0.1.0 before any test photo was judged; later versions archive the answers, results and timing data. Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649). A registered ablation of request shapes and models ([tuning/ablation-2026-12-29/](tuning/ablation-2026-12-29/results.md)) and a second pre-registered run on end-to-end routes ([final-test-2/](final-test-2/RESULTS.md)) are complete; their records are frozen at their pre-registration commits, with Zenodo versions to follow.
+The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). The frozen protocol was deposited as Zenodo v0.1.0 before any test photo was judged; later versions archive the answers, results and timing data. Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649). A registered ablation of request shapes and models ([tuning/ablation-2026-12-29/](tuning/ablation-2026-12-29/results.md)) and a second pre-registered run on end-to-end routes ([final-test-2/](final-test-2/RESULTS.md)) are complete, frozen at their pre-registration commits and archived as Zenodo dataset v1.1.0 ([10.5281/zenodo.25765909](https://zenodo.org/records/25765909)).
 
 ## Method
 
@@ -101,4 +101,4 @@ The last two commands recompute each run's results from the saved answers and ne
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). The dataset is [10.5281/zenodo.25733399](https://doi.org/10.5281/zenodo.25733399). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164). For a version-agnostic citation, use the concept DOI [10.5281/zenodo.25733163](https://doi.org/10.5281/zenodo.25733163). The work is written up at [Would You Let a $0.001 Judge Look at Your Tick?](https://clouatre.ca/posts/tick-photo-triage/).
+See [CITATION.cff](CITATION.cff). The dataset is [10.5281/zenodo.25733163](https://doi.org/10.5281/zenodo.25733163) (latest version: v1.1.0). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164). The work is written up at [Would You Let a $0.001 Judge Look at Your Tick?](https://clouatre.ca/posts/tick-photo-triage/).
