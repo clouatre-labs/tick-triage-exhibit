@@ -34,9 +34,7 @@ Why zoom before judging: clef-2 reads any image at about one megapixel (a 1,024-
 | Untuned clef-2 | 2/200 (up to 3.6%) | 133/200 (59.5% to 73.0%) | $0.0009 |
 | Claude Opus 5.6 | 0/200 (up to 1.8%) | 190/200 (91.0% to 97.6%) | $0.0079 |
 
-*Exact 95% intervals. The Opus cost includes the clef-2 zoom step. The wording was tuned for clef-2, not for Opus. Source: `final-test/raw.jsonl`.*
-
-Per 1,000 photos, the judging call costs $0.28 for tuned clef-2 and $7.14 for Opus 5.6 (25.5×); both routes also pay the clef-2 zoom step ($0.76), which narrows the full route to $1.04 vs $7.90 (7.6×). Source: `final-test/RESULTS.md`.
+*Exact 95% intervals. The Opus cost includes the clef-2 zoom step. The wording was tuned for clef-2, not for Opus. Source: `final-test/raw.jsonl`; per-step tokens and prices in `final-test/RESULTS.md`.*
 
 ## End-to-end routes
 
