@@ -1,12 +1,12 @@
 {
   "title": "Tick Photo Triage Exhibit: a low-cost decision model clears 159 of 200 dog ticks and misses 1 of 200 blacklegged ticks",
-  "description": "Can an untrained, low-cost decision model clear part of a queue of tick photos, and send the rest to a person? In a pre-registered test on 400 openly licensed photos, the decision model clef-2 cleared 159 of 200 American dog ticks (Dermacentor variabilis) and wrongly cleared 1 of 200 blacklegged ticks (Ixodes scapularis). Claude Opus 5.6 cleared 190 and wrongly cleared none, at 25.5 times the cost per judging call and 7.6 times the cost of the full route. The dataset holds the tuning record, protocol, photo list, raw answers, timing data and analysis.",
+  "description": "Can an untrained, low-cost decision model clear part of a queue of tick photos, and send the rest to a person? In a pre-registered test on 400 openly licensed photos, the decision model clef-2 cleared 159 of 200 American dog ticks (Dermacentor variabilis) and wrongly cleared 1 of 200 blacklegged ticks (Ixodes scapularis). Claude Opus 5.6 cleared 190 and wrongly cleared none, at 25.5 times the cost per judging call and 7.6 times the cost of the full route. A registered ablation of request shapes and models kept the zoom-based method. A second pre-registered run on 339 fresh photos validated the end-to-end route: clef-2 first, escalating unclear photos to Claude Opus 5.6, matching Opus-class accuracy at 40% lower model cost. The dataset holds the tuning record, the registered ablation, both protocols, photo lists, raw answers, timing data and analysis.",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "Apache-2.0",
   "language": "eng",
-  "version": "1.0.1",
-  "publication_date": "2026-12-28",
+  "version": "1.1.0",
+  "publication_date": "2026-12-29",
   "creators": [
     {
       "name": "Clouatre, Hugues",
