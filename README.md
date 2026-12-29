@@ -4,6 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733399.svg)](https://doi.org/10.5281/zenodo.25733399)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Final test](https://img.shields.io/badge/final_test-159%2F200_cleared_%C2%B7_1%2F200_missed-brightgreen)](final-test/RESULTS.md)
 
 </div>
 
@@ -14,7 +15,7 @@ Can an untrained, low-cost decision model clear tick photos that do not show a b
 
 ## Status
 
-The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
+The final test is complete: [results](final-test/RESULTS.md), [protocol](final-test/PROTOCOL.md) and [pre-registration](https://doi.org/10.5281/zenodo.25733164). The frozen protocol was deposited as Zenodo v0.1.0 before any test photo was judged; the answers and results are archived as v1.0.0 (see [Zenodo versions](#zenodo-versions)). Tracked in [clouatre.ca#2649](https://github.com/clouatre-labs/clouatre.ca/issues/2649).
 
 ## Method
 
@@ -33,6 +34,8 @@ The final test is complete: [results](final-test/RESULTS.md), [protocol](final-t
 | Claude Opus 5.6 | 0/200 (up to 1.8%) | 190/200 (91.0% to 97.6%) | $0.0079 |
 
 *Exact 95% intervals. The Opus cost includes the clef-2 zoom step. The wording was tuned for clef-2, not for Opus. Source: `final-test/raw.jsonl`.*
+
+Per 1,000 photos, the judging call costs $0.28 for tuned clef-2 and $7.14 for Opus 5.6 (25.5×); both routes also pay the clef-2 zoom step ($0.76), which narrows the full route to $1.04 vs $7.90 (7.6×). Source: `final-test/RESULTS.md`.
 
 ## Tuning results
 
@@ -61,6 +64,8 @@ The top methods are too close to separate, so the simplest and cheapest of them 
 - `tuning/`: photo list, scoring script and one directory per method
 - `final-test/`: protocol, photo list, scripts, raw answers and results of the final test
 - `experiments/`: template fixture only; it keeps the schema check running
+- `figures/`, `results/`: empty placeholders for rendered figures and analysis output
+- `docs/`: diagrams and repo standards; `validate_schema.py` checks the data schemas
 - [METHODOLOGY.md](METHODOLOGY.md): design, rubric and data sources
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md): file formats
 
@@ -76,6 +81,30 @@ uv run python final-test/analyse.py
 
 The last command recomputes the final test results from the saved answers and needs no account.
 
+## Zenodo versions
+
+The concept DOI, [10.5281/zenodo.25733163](https://doi.org/10.5281/zenodo.25733163), always resolves to the latest version.
+
+| Version | Date | DOI | Contents |
+|---|---|---|---|
+| v0.1.0 | 2026-12-28 | [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164) | Frozen protocol, photo list and scripts (pre-registration) |
+| v1.0.0 | 2026-12-28 | [10.5281/zenodo.25733399](https://doi.org/10.5281/zenodo.25733399) | Final-test answers, photo list and results |
+
+<details>
+<summary>SHA-256 checksums (first 16 hex characters) of the archived files</summary>
+
+| Version | File | Size (B) | SHA-256 (16) |
+|---|---|---|---|
+| v0.1.0 | `PROTOCOL.md` | 3,588 | `522921389291e5fb` |
+| v0.1.0 | `tick-triage-exhibit-v0.1.0.zip` | 235,224 | `c5967524c066b641` |
+| v0.1.0 | `photos.csv` | 88,347 | `0a89f11a5decce59` |
+| v1.0.0 | `photos.csv` | 88,347 | `0a89f11a5decce59` (unchanged from v0.1.0) |
+| v1.0.0 | `raw.jsonl` | 128,263 | `96943519098cb92c` |
+| v1.0.0 | `RESULTS.md` | 3,368 | `9720d20b6824657c` |
+| v1.0.0 | `tick-triage-exhibit-v1.0.0.zip` | 248,836 | `7274fcf0d8f4f159` |
+
+</details>
+
 ## Licences
 
 - Code and documentation: [Apache-2.0](LICENSE).
@@ -83,4 +112,4 @@ The last command recomputes the final test results from the saved answers and ne
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). The dataset is [10.5281/zenodo.25733399](https://doi.org/10.5281/zenodo.25733399). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164).
+See [CITATION.cff](CITATION.cff). The dataset is [10.5281/zenodo.25733399](https://doi.org/10.5281/zenodo.25733399). The pre-registration is [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164). For a version-agnostic citation, use the concept DOI [10.5281/zenodo.25733163](https://doi.org/10.5281/zenodo.25733163).
