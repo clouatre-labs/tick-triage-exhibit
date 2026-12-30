@@ -1,6 +1,6 @@
 # Third final test protocol: agreement, then Opus
 
-Written before any photo in `photos.csv` was seen or judged by a model. It is frozen once its DOI is in `PREREGISTRATION.txt`.
+Written before any photo in `photos.csv` was seen or judged by a model. It is frozen at the commit named in `PREREGISTRATION.txt`, pushed to GitHub before the run. A Zenodo version follows the run, as in phase B.
 
 ## Question
 
@@ -71,6 +71,8 @@ Chance of passing H1 is 86% if the true rate of wrongful clears is 0.5%, and 43%
 ## Checked beforehand
 
 `check.jsonl` holds 6 practice photos, run once to confirm the scripts, answer format and cost.
+
+A pilot on 100 separate photos passed its four go or no-go rules (`pilot/RESULTS.md`). The hypotheses, limits, methods and photo list were committed before the pilot (`394175e`) and did not change after it.
 
 ## Limits
 
