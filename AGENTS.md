@@ -2,7 +2,7 @@
 
 ## Project overview
 
-Can clef-2, an untrained decision model, clear tick photos that do not show a blacklegged tick and send the rest to a person? `tuning/` holds the finished tuning record, including the registered 2026-12 ablation. `final-test/` holds the finished, pre-registered final test and `final-test-2/` the finished phase-B end-to-end route comparison; do not rerun them or edit their protocols, photo lists or raw answers.
+Can clef-2, an untrained decision model, clear tick photos that do not show a blacklegged tick and send the rest to a person? `tuning/` holds the finished tuning record, including the registered 2026-12 ablation. `final-test/` holds the finished, pre-registered final test and `final-test-2/` the finished phase-B end-to-end route comparison, and `final-test-3/` the finished agreement-route test; do not rerun them or edit their protocols, photo lists or raw answers.
 
 ## Stack & Commands
 

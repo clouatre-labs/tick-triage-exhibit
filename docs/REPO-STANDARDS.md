@@ -19,6 +19,7 @@ post-clone steps.
 | `.commitlintrc.yml`, `.markdownlint.jsonc` | Commitlint and markdownlint rules read by golden workflows | repo |
 | `.gitattributes` | LF line endings; `*.gz` and `*.png` as binary | repo |
 | `docs/diagrams/pipeline.mmd`, `docs/diagrams/pipeline.svg` | Pipeline diagram: Mermaid source and the rendered SVG shown in `README.md` | repo |
+| `figures/` | One script and one PNG per README figure, drawn from `final-test-3/raw.jsonl` | repo |
 | `validate_schema.py`, `METHODOLOGY.md`, `DATA_DICTIONARY.md` | Experiment schema validator, design contract, and data dictionary | repo |
 
 ## Decisions

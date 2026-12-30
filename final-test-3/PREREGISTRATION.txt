@@ -1,0 +1,5 @@
+Third final test pre-registration
+
+Protocol, photo list, method and analysis scripts frozen at commit 8ac3360a9cf33865d783f386008951762d8ea364,
+pushed to GitHub before any of the 700 photos was judged.
+Zenodo version follows the run, as in phase B.

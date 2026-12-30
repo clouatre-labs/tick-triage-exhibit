@@ -1,11 +1,11 @@
 {
-  "title": "Tick Photo Triage Exhibit: a low-cost decision model clears 159 of 200 dog ticks and misses 1 of 200 blacklegged ticks",
-  "description": "Can an untrained, low-cost decision model clear part of a queue of tick photos, and send the rest to a person? In a pre-registered test on 400 openly licensed photos, the decision model clef-2 cleared 159 of 200 American dog ticks (Dermacentor variabilis) and wrongly cleared 1 of 200 blacklegged ticks (Ixodes scapularis). Claude Opus 5.6 cleared 190 and wrongly cleared none, at 25.5 times the cost per judging call and 7.6 times the cost of the full route. A registered ablation of request shapes and models kept the zoom-based method. In a second registered run on 339 new photos, passing the photos clef-2 left unclear to Claude Opus 5.6 raised dog ticks cleared from 167 to 188 of 200, with 1 of 139 blacklegged ticks wrongly cleared, at $0.0047 per photo. The primary hypothesis of that run failed: a cheaper two-stage route wrongly cleared 3 of 139 blacklegged ticks, and the upper end of its exact 95% interval, 6.2%, is above the 5% limit. The dataset holds the tuning record, the registered ablation, both protocols, photo lists, raw answers, timing data and analysis.",
+  "title": "Tick Photo Triage Exhibit: two agreeing clef-2 checks plus Claude Opus wrongly clear 0 of 400 blacklegged ticks at 44% of the cost of Opus alone",
+  "description": "Can low-cost decision models clear part of a queue of tick photos, and send the rest to a person? This dataset holds three registered tests on 1,439 iNaturalist photos of American dog ticks (Dermacentor variabilis) and blacklegged ticks (Ixodes scapularis). In the third, on 700 new photos, a route clears a photo when two methods based on the decision model clef-2 agree, and otherwise asks Claude Opus 5.6 if the photo is doubtful. It wrongly cleared 0 of 400 blacklegged ticks (exact 95% interval up to 0.9%) and cleared 278 of 300 dog ticks, against 283 for Opus on every photo, at 44% of its cost. All three registered claims passed. The route does not beat Opus, and the test was too small to prove that agreement itself adds safety. In the first test, on 400 photos, clef-2 alone cleared 159 of 200 dog ticks and wrongly cleared 1 of 200 blacklegged ticks; Opus cleared 190 and wrongly cleared none. The primary hypothesis of the second test, on 339 photos, failed: a cheaper two-stage route wrongly cleared 3 of 139 blacklegged ticks, and the upper end of its interval, 6.2%, is above the 5% limit. The dataset holds the tuning record, protocols, photo lists, raw answers, analysis scripts and figures. Photos are not included; the lists give the source, credit and licence of each.",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "Apache-2.0",
   "language": "eng",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publication_date": "2026-12-29",
   "creators": [
     {
@@ -27,6 +27,11 @@
     },
     {
       "identifier": "https://github.com/clouatre-labs/tick-triage-exhibit/tree/3f62a2f6930ecbdd99f70fc09b23d15607e8fca9",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/clouatre-labs/tick-triage-exhibit/tree/8ac3360a9cf33865d783f386008951762d8ea364",
       "relation": "references",
       "resource_type": "other"
     },
