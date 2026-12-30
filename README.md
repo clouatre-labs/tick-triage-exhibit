@@ -157,7 +157,7 @@ uv run --with matplotlib==3.11.2 python figures/fig2-cost.py
 uv run --with matplotlib==3.11.2 python figures/fig3-agreement.py
 ```
 
-Judging photos again needs [hwo](https://github.com/clouatre-labs/hwo), `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, plus `OPENROUTER_API_KEY` for Opus. For example, to score a tuning method:
+Judging photos again needs [hwo](https://github.com/clouatre-labs/hwo), `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, plus `OPENROUTER_API_KEY` for Opus. hwo is maintained by this repository's author; the same Clef requests can be replayed with any client that posts the same question JSON to Workers AI. For example, to score a tuning method:
 
 ```bash
 uv run --with pillow python tuning/fetch.py
