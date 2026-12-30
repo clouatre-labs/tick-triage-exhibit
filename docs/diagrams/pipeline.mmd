@@ -1,6 +1,14 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 330
+---
 graph TD
-    PHOTO[Tick photo] --> ZOOM[Pick the best of nine crops]
-    ZOOM --> ASK[Ask clef-2 two questions]
-    ASK --> CUT{Average at least 0.60?}
-    CUT -->|Yes| CLEAR[Cleared: not blacklegged]
-    CUT -->|No| PERSON[Send to a person]
+    PHOTO[Tick photo] --> FIRST["First clef-2 method (wording):<br/>pick the best of nine crops, ask two questions"]
+    FIRST -->|0.60 or more| SECOND["Second clef-2 method (autocrop-ref):<br/>detector crop, compare with labelled photos"]
+    FIRST -->|0.20 to 0.60| OPUS["Claude Opus 5.6:<br/>is it a dog tick?"]
+    FIRST -->|Below 0.20| PERSON[Send to a person]
+    SECOND -->|0.84 or more: both agree| CLEAR[Cleared: not blacklegged]
+    SECOND -->|Below 0.84| OPUS
+    OPUS -->|Yes| CLEAR
+    OPUS -->|No or unsure| PERSON

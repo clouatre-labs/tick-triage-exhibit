@@ -6,7 +6,7 @@ What share of tick photos can clef-2 clear as "not a blacklegged tick" while mis
 
 ## Data
 
-- Photos come from iNaturalist research-grade records published through [GBIF](https://www.gbif.org/), limited to CC0, CC BY and CC BY-SA.
+- Photos come from iNaturalist research-grade records published through [GBIF](https://www.gbif.org/), limited to CC0, CC BY and CC BY-SA. The third phase uses CC BY-NC and CC BY-NC-SA photos instead.
 - **Practice set:** 150 US photos, 75 per species, one per photographer and species.
 - **Hidden set:** 135 US photos (67 blacklegged, 68 dog ticks). It started at 150; 15 were removed before tuning because their photographers also appear in the practice set.
 - **Sealed:** Canadian photos, kept for the final test and first used there.
@@ -49,5 +49,5 @@ See [final-test/PROTOCOL.md](final-test/PROTOCOL.md). It was [published on Zenod
 
 - Community identifications may be wrong, and some are AI-assisted.
 - Public photos may have been in the model's training data.
-- The two species are balanced here, unlike a real queue.
+- The two species appear in similar numbers here, unlike a real queue.
 - Male blacklegged ticks and views from below are the riskiest cases.
