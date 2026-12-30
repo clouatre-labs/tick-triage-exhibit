@@ -174,4 +174,4 @@ PYTHONPATH=tuning uv run --with pillow --with numpy python tuning/score.py tunin
 
 Clouâtre, H. (2026). *Tick Photo Triage Exhibit: two agreeing clef-2 checks plus Claude Opus wrongly clear 0 of 400 blacklegged ticks at 44% of the cost of Opus alone* (Version 1.2.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25733163>
 
-This DOI covers all versions. [CITATION.cff](CITATION.cff) has the same reference in a machine-readable format. The first test's protocol is registered at [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164). The work is written up at [Would You Let a $0.001 Judge Look at Your Tick?](https://clouatre.ca/posts/tick-photo-triage/).
+This DOI covers all versions. [CITATION.cff](CITATION.cff) has the same reference in a machine-readable format. The first test's protocol is registered at [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164). The work is written up at [Clef 2 and Claude Opus: An LLM Cascade at 44% of the Cost](https://clouatre.ca/posts/tick-photo-triage/).
