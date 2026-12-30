@@ -31,6 +31,8 @@ Can low-cost decision models clear tick photos that do not show a blacklegged ti
 - **Second clef-2 method** (`autocrop-ref`): `tuning/methods/autocrop-ref/predict.py`. An open detector, used without training, frames the tick.
 - **Doubtful** means the first method scores at least 0.20 and the two methods do not both clear the photo. Opus was asked about 181 of 700 photos.
 
+The design is close to Agreement-Based Cascading ([Kolawole et al., 2024](https://arxiv.org/abs/2407.02348)), where a group of cheap models must agree or the case moves up to a larger one. It differs in two ways: both checks use the same model, asked differently, and agreement can only clear a photo, never label it blacklegged. Models often share errors ([Kim et al., 2025](https://arxiv.org/abs/2506.07962)), and two checks on one model are more exposed to that.
+
 ## Results
 
 *Table 1: Third registered test, 700 new photos, half of them Canadian (`final-test-3/analysis.md`).*
@@ -172,4 +174,4 @@ PYTHONPATH=tuning uv run --with pillow --with numpy python tuning/score.py tunin
 
 Clouâtre, H. (2026). *Tick Photo Triage Exhibit: two agreeing clef-2 checks plus Claude Opus wrongly clear 0 of 400 blacklegged ticks at 44% of the cost of Opus alone* (Version 1.2.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25733163>
 
-This DOI covers all versions. [CITATION.cff](CITATION.cff) has the same reference in a machine-readable format. The first test's protocol is registered at [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164). The first test is written up at [Would You Let a $0.001 Judge Look at Your Tick?](https://clouatre.ca/posts/tick-photo-triage/).
+This DOI covers all versions. [CITATION.cff](CITATION.cff) has the same reference in a machine-readable format. The first test's protocol is registered at [10.5281/zenodo.25733164](https://doi.org/10.5281/zenodo.25733164). The work is written up at [Would You Let a $0.001 Judge Look at Your Tick?](https://clouatre.ca/posts/tick-photo-triage/).
