@@ -37,6 +37,10 @@ After the final test we registered a fine-tune round, [tuning/ablation-2026-12-2
 
 The registered end-to-end comparison, [final-test-2/PROTOCOL.md](final-test-2/PROTOCOL.md), judged 339 fresh photos (200 dog ticks; 139 blacklegged, because every Canadian photographer had already been used) once per route. The two-stage arm missed its miss gate (3/139 blacklegged wrongful clears from glare, exact upper bound 6.2% vs the 5% limit); the frozen method held (1/139, upper 3.9%). Escalating unclear photos to Opus 5.6 added 21 dog-tick clears and zero blacklegged wrongful clears. Priced including a professional review of every unclear photo, the frozen-plus-Opus cascade is both the cheapest and the most accurate route at realistic review costs; the score-band escalation lever (Opus only between 0.20 and 0.60) is recorded for cheaper-review regimes. Zenodo versions follow the run, as before.
 
+## Third phase: agreement (2026-12)
+
+Three steps, each committed before it ran. First, an open detector framed the tick for clef-2 ([tuning/ablation-2026-12-29-c/](tuning/ablation-2026-12-29-c/results.md)); this did not bring clef-2 alone up to Opus, but two clef-2 methods turned out to miss different ticks. Second, a rule built on that, found after the fact, was checked on the phase B photos against criteria set in advance ([tuning/agreement-2026-12-29/](tuning/agreement-2026-12-29/results.md)). Third, after a 100-photo pilot, a registered test ran on 700 new photos ([final-test-3/PROTOCOL.md](final-test-3/PROTOCOL.md)). The first final test was not reused, because its saved answers already fixed the outcome. The unused openly licensed blacklegged photographers had run out, so all 700 photos are CC BY-NC or CC BY-NC-SA. See [final-test-3/RESULTS.md](final-test-3/RESULTS.md).
+
 ## Final test
 
 See [final-test/PROTOCOL.md](final-test/PROTOCOL.md). It was [published on Zenodo](https://doi.org/10.5281/zenodo.25733164) before any test photo was judged. See [final-test/RESULTS.md](final-test/RESULTS.md) for the outcome.
