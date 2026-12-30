@@ -1,6 +1,7 @@
 """Judge each photo once with wording, autocrop-ref and Claude Opus 5.6. One pass; resumes.
 
-Usage: see PROTOCOL.md. `run.py check <practice set dir>` judges 6 practice photos into check.jsonl instead.
+Usage: see PROTOCOL.md. `run.py check <practice set dir>` judges 6 practice photos into check.jsonl instead;
+`run.py pilot` judges pilot/photos.csv into pilot/raw.jsonl.
 Needs hwo and OPENROUTER_API_KEY. The full run starts only when PREREGISTRATION.txt exists.
 """
 import csv, datetime, importlib.util, json, os, sys, tempfile, threading
@@ -56,12 +57,14 @@ def main():
             items = [(r["id"], os.path.join(sys.argv[2], r["files"][0]), None) for r in json.load(f)[:6]]
         path = os.path.join(HERE, "check.jsonl")
     else:
-        if not os.path.exists(os.path.join(HERE, "PREREGISTRATION.txt")):
+        pilot = sys.argv[1:2] == ["pilot"]
+        base = os.path.join(HERE, "pilot") if pilot else HERE
+        if not pilot and not os.path.exists(os.path.join(HERE, "PREREGISTRATION.txt")):
             sys.exit("PREREGISTRATION.txt is missing: register the protocol first")
         os.makedirs(os.path.join(HERE, "photos"), exist_ok=True)
-        with open(os.path.join(HERE, "photos.csv")) as f:
+        with open(os.path.join(base, "photos.csv")) as f:
             items = [(r["id"], os.path.join(HERE, "photos", r["id"] + ".jpg"), r["photo_url"]) for r in csv.DictReader(f)]
-        path = os.path.join(HERE, "raw.jsonl")
+        path = os.path.join(base, "raw.jsonl")
     done = {}
     if os.path.exists(path):
         with open(path) as f:
